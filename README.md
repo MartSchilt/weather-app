@@ -20,11 +20,11 @@ They should be placed under `src/environments/` and have the following structure
 
 ```typescript
 export const environment = {
-    production: false,
-    useMockData: true,
-    useMockError: false,
-    apiUrl: 'https://api.tomorrow.io/v4/',
-    apiKey: '<API-KEY>'
+  production: false,
+  useMockData: true,
+  useMockError: false,
+  apiUrl: "https://api.tomorrow.io/v4/",
+  apiKey: "<API-KEY>",
 };
 ```
 
