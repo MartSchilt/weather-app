@@ -14,7 +14,7 @@
     "format:check": "oxfmt --check"
   },
   "dependencies": {
-    "@angular/cdk": "^20.2.7",
+    "@angular/cdk": "^21.0.0",
     "@angular/common": "^21.2.27",
     "@angular/compiler": "^21.2.27",
     "@angular/core": "^21.2.27",
@@ -28,7 +28,7 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-builders/jest": "^20.0.0",
+    "@angular-builders/jest": "^21.0.0",
     "@angular/build": "^21.2.32",
     "@angular/cli": "^21.2.32",
     "@angular/compiler-cli": "^21.2.27",
