@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from "@angular/core";
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from "@angular/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
 import { IconResolver, MatIconModule, MatIconRegistry } from "@angular/material/icon";
@@ -30,6 +30,7 @@ import { SixDayForecast } from "./six-day-forecast/six-day-forecast";
     Location,
   ],
   templateUrl: "./app.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./app.scss",
 })
 export class App implements OnInit {

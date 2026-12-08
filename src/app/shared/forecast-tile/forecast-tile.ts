@@ -1,4 +1,4 @@
-import { Component, computed, input } from "@angular/core";
+import { Component, computed, input, ChangeDetectionStrategy } from "@angular/core";
 import { MatGridListModule } from "@angular/material/grid-list";
 import { MatIcon } from "@angular/material/icon";
 import { TimelineValues } from "../../models/forecast";
@@ -8,6 +8,7 @@ import { getWeatherIcon } from "../../utils/weather-code-helper";
   selector: "app-forecast-tile",
   imports: [MatGridListModule, MatIcon],
   templateUrl: "./forecast-tile.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./forecast-tile.scss",
 })
 export class ForecastTile {

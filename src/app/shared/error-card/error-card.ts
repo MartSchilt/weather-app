@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from "@angular/common/http";
-import { Component, computed, input } from "@angular/core";
+import { Component, computed, input, ChangeDetectionStrategy } from "@angular/core";
 import { MatCardModule } from "@angular/material/card";
 import { MatIconModule } from "@angular/material/icon";
 
@@ -7,6 +7,7 @@ import { MatIconModule } from "@angular/material/icon";
   selector: "app-error-card",
   imports: [MatCardModule, MatIconModule],
   templateUrl: "./error-card.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./error-card.scss",
 })
 export class ErrorCard {

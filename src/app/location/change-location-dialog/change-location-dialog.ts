@@ -1,4 +1,4 @@
-import { Component, inject, model } from "@angular/core";
+import { Component, inject, model, ChangeDetectionStrategy } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import {
@@ -25,6 +25,7 @@ import { MatInputModule } from "@angular/material/input";
     MatDialogClose,
   ],
   templateUrl: "./change-location-dialog.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./change-location-dialog.scss",
 })
 export class ChangeLocationDialog {

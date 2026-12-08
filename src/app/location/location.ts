@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from "@angular/core";
+import { Component, inject, input, output, ChangeDetectionStrategy } from "@angular/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatDialog } from "@angular/material/dialog";
 import { MatIconModule } from "@angular/material/icon";
@@ -9,6 +9,7 @@ import { ChangeLocationDialog } from "./change-location-dialog/change-location-d
   selector: "app-location",
   imports: [MatIconModule, MatButtonModule, MatMenuModule],
   templateUrl: "./location.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./location.scss",
 })
 export class Location {

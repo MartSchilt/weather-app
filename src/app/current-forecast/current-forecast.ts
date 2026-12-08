@@ -1,4 +1,4 @@
-import { Component, computed, input } from "@angular/core";
+import { Component, computed, input, ChangeDetectionStrategy } from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
 import { TimelineValues } from "../models/forecast";
 import { getWeatherIcon, getWeatherName } from "../utils/weather-code-helper";
@@ -7,6 +7,7 @@ import { getWeatherIcon, getWeatherName } from "../utils/weather-code-helper";
   selector: "app-current-forecast",
   imports: [MatIcon],
   templateUrl: "./current-forecast.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./current-forecast.scss",
 })
 export class CurrentForecast {

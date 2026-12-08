@@ -1,4 +1,4 @@
-import { provideHttpClient, withInterceptors } from "@angular/common/http";
+import { provideHttpClient, withInterceptors, withXhr } from "@angular/common/http";
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
@@ -11,6 +11,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(withInterceptors([apiKeyInterceptor, mockDataInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([apiKeyInterceptor, mockDataInterceptor])),
   ],
 };
