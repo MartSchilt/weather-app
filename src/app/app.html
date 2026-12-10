@@ -5,19 +5,19 @@
     (refreshClick)="getForecast()"
     (locationChange)="locationChange($event)"
     class="margin-auto"
-  ></app-location>
+  />
   <h2 class="margin-auto">{{ currentDate() }}</h2>
 
   @if (forecast()) {
   <app-current-forecast
     [currentDayForecast]="forecast()!.timelines.daily[0]"
     [currentHourForecast]="forecast()!.timelines.hourly[0]"
-  ></app-current-forecast>
-  <app-hourly-forecast [hourlyForecasts]="forecast()!.timelines.hourly"></app-hourly-forecast>
-  <app-six-day-forecast [dailyForecasts]="forecast()!.timelines.daily"></app-six-day-forecast>
+  />
+  <app-hourly-forecast [hourlyForecasts]="forecast()!.timelines.hourly" />
+  <app-six-day-forecast [dailyForecasts]="forecast()!.timelines.daily" />
   } @else {
-  <app-error-card [error]="error()"></app-error-card>
+  <app-error-card [error]="error()" />
   } } @else {
-  <mat-spinner class="margin-auto"></mat-spinner>
+  <mat-spinner class="margin-auto" />
   }
 </div>

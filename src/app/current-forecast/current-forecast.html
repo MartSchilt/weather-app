@@ -1,7 +1,6 @@
 <div class="current-forecast-content">
   <h1 class="current-forecast-header">
-    <mat-icon [svgIcon]="getWeatherIcon(weatherCode())"></mat-icon>{{ getWeatherName(weatherCode())
-    }}
+    <mat-icon [svgIcon]="getWeatherIcon(weatherCode())" />{{ getWeatherName(weatherCode()) }}
   </h1>
   <p class="current-forecast-temperature">{{ currentTemperature() }}°</p>
   <h1>Feels like {{ currentTemperatureApparent() }}°</h1>
