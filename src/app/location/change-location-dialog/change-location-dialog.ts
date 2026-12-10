@@ -1,33 +1,19 @@
-import { Component, inject, model, ChangeDetectionStrategy } from "@angular/core";
+import { Component, model, ChangeDetectionStrategy } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import {
-  MAT_DIALOG_DATA,
-  MatDialogActions,
-  MatDialogClose,
-  MatDialogContent,
-  MatDialogRef,
-  MatDialogTitle,
-} from "@angular/material/dialog";
-import { MatFormFieldModule } from "@angular/material/form-field";
-import { MatInputModule } from "@angular/material/input";
+import { TuiButton, TuiDialogContext, TuiInput } from "@taiga-ui/core";
+import { injectContext } from "@taiga-ui/polymorpheus";
+import { TuiForm } from "@taiga-ui/layout";
+import { TuiAutoFocus } from "@taiga-ui/cdk";
 
 @Component({
+  imports: [FormsModule, TuiButton, TuiAutoFocus, TuiButton, TuiForm, TuiInput],
   selector: "app-change-location-dialog",
-  imports: [
-    MatFormFieldModule,
-    MatInputModule,
-    FormsModule,
-    MatDialogTitle,
-    MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
-  ],
   templateUrl: "./change-location-dialog.html",
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./change-location-dialog.scss",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { "(submit.prevent)": "context.completeWith(location())" },
 })
 export class ChangeLocationDialog {
-  readonly dialogRef = inject(MatDialogRef<ChangeLocationDialog>);
-  readonly data = inject(MAT_DIALOG_DATA);
-  readonly location = model(this.data.location);
+  readonly context = injectContext<TuiDialogContext<ChangeLocationDialog>>();
+  readonly location = model(this.context.data as any);
 }

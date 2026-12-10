@@ -1,12 +1,11 @@
-import { Component, inject, input, output, ChangeDetectionStrategy } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
-import { TuiIcon } from "@taiga-ui/core";
-import { MatMenuModule } from "@angular/material/menu";
+import { Component, inject, input, output, ChangeDetectionStrategy, model } from "@angular/core";
+import { TuiDialogService, TuiButton, TuiDataList, TuiDropdown } from "@taiga-ui/core";
 import { ChangeLocationDialog } from "./change-location-dialog/change-location-dialog";
+import { PolymorpheusComponent } from "@taiga-ui/polymorpheus";
 
 @Component({
   selector: "app-location",
-  imports: [TuiIcon, MatMenuModule],
+  imports: [TuiButton, TuiDataList, TuiDropdown],
   templateUrl: "./location.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./location.scss",
@@ -16,17 +15,17 @@ export class Location {
   public refreshClick = output();
   public locationChange = output<string>();
 
-  private readonly dialog = inject(MatDialog);
+  private readonly dialog = inject(TuiDialogService);
+
+  protected open = model(false);
 
   editLocationClick() {
-    const dialogRef = this.dialog.open(ChangeLocationDialog, {
-      data: { location: this.location() },
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        this.locationChange.emit(result);
-      }
-    });
+    this.dialog
+      .open<string>(new PolymorpheusComponent(ChangeLocationDialog), {
+        label: "Change location",
+        size: "s",
+        data: this.location(),
+      })
+      .subscribe((result) => this.locationChange.emit(result));
   }
 }

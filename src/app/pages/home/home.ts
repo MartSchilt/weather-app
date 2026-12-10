@@ -1,7 +1,4 @@
 import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from "@angular/core";
-import { MatInputModule } from "@angular/material/input";
-import { MatMenuModule } from "@angular/material/menu";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { CurrentForecast } from "./../../current-forecast/current-forecast";
 import { HourlyForecast } from "./../../hourly-forecast/hourly-forecast";
 import { Location } from "./../../location/location";
@@ -11,16 +8,7 @@ import { ErrorCard } from "./../../shared/error-card/error-card";
 import { SixDayForecast } from "./../../six-day-forecast/six-day-forecast";
 
 @Component({
-  imports: [
-    MatProgressSpinnerModule,
-    MatInputModule,
-    MatMenuModule,
-    HourlyForecast,
-    SixDayForecast,
-    CurrentForecast,
-    ErrorCard,
-    Location,
-  ],
+  imports: [HourlyForecast, SixDayForecast, CurrentForecast, ErrorCard, Location],
   selector: "app-home",
   styleUrl: "./home.scss",
   templateUrl: "./home.html",

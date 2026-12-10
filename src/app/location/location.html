@@ -1,16 +1,25 @@
 <div class="location-container margin-auto">
   <h1>{{ location() }}</h1>
-  <button class="margin-auto" matIconButton [matMenuTriggerFor]="menu">
-    <tui-icon icon="ellipsis-vertical" />
+  <button
+    appearance="flat"
+    iconStart="ellipsis-vertical"
+    tuiIconButton
+    type="button"
+    [tuiAppearanceState]="open() ? 'hover' : null"
+    [tuiDropdown]="content"
+    [(tuiDropdownOpen)]="open"
+  >
+    Open
   </button>
-  <mat-menu #menu="matMenu">
-    <button (click)="editLocationClick()" mat-menu-item>
-      <tui-icon icon="edit" />
-      <span>Change location</span>
-    </button>
-    <button (click)="refreshClick.emit()" mat-menu-item>
-      <tui-icon icon="refresh-cw" />
-      <span>Refresh forecast</span>
-    </button>
-  </mat-menu>
 </div>
+
+<ng-template #content>
+  <tui-data-list tuiDataListDropdownManager size="m">
+    <button (click)="editLocationClick()" tuiOption type="button" iconStart="@tui.edit">
+      Change location
+    </button>
+    <button (click)="refreshClick.emit()" tuiOption type="button" iconStart="@tui.refresh-cw">
+      Refresh forecast
+    </button>
+  </tui-data-list>
+</ng-template>

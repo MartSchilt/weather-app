@@ -1,12 +1,13 @@
-<h2 mat-dialog-title>Change location</h2>
-<mat-dialog-content>
+<form tuiForm>
   <p>Change the location for which you want to retrieve the forecast.</p>
-  <mat-form-field class="full-width">
-    <mat-label>Location</mat-label>
-    <input matInput [(ngModel)]="location" />
-  </mat-form-field>
-</mat-dialog-content>
-<mat-dialog-actions>
-  <button matButton (click)="dialogRef.close()">Cancel</button>
-  <button matButton [mat-dialog-close]="location()" cdkFocusInitial>Submit</button>
-</mat-dialog-actions>
+  <tui-textfield>
+    <label for="location" tuiLabel>Location</label>
+    <input name="location" id="location" tuiAutoFocus tuiInput [(ngModel)]="location" />
+  </tui-textfield>
+  <footer>
+    <button tuiButton type="button" appearance="secondary" (click)="context.$implicit.complete()">
+      Cancel
+    </button>
+    <button tuiButton type="submit">Submit</button>
+  </footer>
+</form>

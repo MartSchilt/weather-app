@@ -1,7 +1,6 @@
 import { provideHttpClient, withXhr } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { MatSnackBar } from "@angular/material/snack-bar";
 import { of, throwError } from "rxjs";
 import { Home } from "./home";
 import { TomorrowService } from "./../../services/tomorrow-service";
@@ -24,7 +23,6 @@ describe("Home", () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: TomorrowService, useValue: tomorrowServiceMock },
-        { provide: MatSnackBar, useValue: snackBarMock },
       ],
     }).compileComponents();
 

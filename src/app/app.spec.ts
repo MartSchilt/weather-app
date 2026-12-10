@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { App } from "./app";
 import { describe, beforeEach, it, expect } from "vitest";
+import { provideTaiga } from "@taiga-ui/core";
+import { provideRouter } from "@angular/router";
 
 describe("App", () => {
   let app: App;
@@ -9,6 +11,7 @@ describe("App", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideTaiga(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(App);

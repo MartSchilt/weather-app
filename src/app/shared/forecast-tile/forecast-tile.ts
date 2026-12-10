@@ -1,12 +1,11 @@
 import { Component, computed, input, ChangeDetectionStrategy } from "@angular/core";
-import { MatGridListModule } from "@angular/material/grid-list";
 import { TuiIcon } from "@taiga-ui/core";
 import { TimelineValues } from "../../models/forecast";
 import { getWeatherIcon } from "../../utils/weather-code-helper";
 
 @Component({
   selector: "app-forecast-tile",
-  imports: [MatGridListModule, TuiIcon],
+  imports: [TuiIcon],
   templateUrl: "./forecast-tile.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./forecast-tile.scss",

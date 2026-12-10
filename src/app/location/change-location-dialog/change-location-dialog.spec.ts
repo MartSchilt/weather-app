@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { ChangeLocationDialog } from "./change-location-dialog";
 import { describe, beforeEach, it, expect } from "vitest";
+import { POLYMORPHEUS_CONTEXT } from "@taiga-ui/polymorpheus";
 
 describe("ChangeLocationDialog", () => {
   let component: ChangeLocationDialog;
@@ -12,11 +12,7 @@ describe("ChangeLocationDialog", () => {
       imports: [ChangeLocationDialog],
       providers: [
         {
-          provide: MatDialogRef,
-          useValue: {},
-        },
-        {
-          provide: MAT_DIALOG_DATA,
+          provide: POLYMORPHEUS_CONTEXT,
           useValue: {},
         },
       ],

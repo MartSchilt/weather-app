@@ -19,7 +19,6 @@
     "@angular/compiler": "^22.3.3",
     "@angular/core": "^22.3.3",
     "@angular/forms": "^22.3.3",
-    "@angular/material": "^22.3.3",
     "@angular/platform-browser": "^22.3.3",
     "@angular/router": "^22.3.3",
     "@taiga-ui/cdk": "^5.36.0",
