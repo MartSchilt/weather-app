@@ -1,5 +1,5 @@
 {
-	// OXC
-	"editor.formatOnSave": true,
-	"editor.defaultFormatter": "oxc.oxc-vscode"
+  // OXC
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode"
 }

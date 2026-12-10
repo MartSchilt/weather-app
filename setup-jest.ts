@@ -44,7 +44,7 @@ getTestBed().initTestEnvironment(BrowserTestingModule, platformBrowserTesting(),
 window.open = jest.fn();
 window.URL.createObjectURL = jest.fn();
 window.URL.revokeObjectURL = jest.fn();
-Object.defineProperty(global, "Promise", { writable: false, value: global.Promise });
+Object.defineProperty(globalThis, "Promise", { writable: false, value: globalThis.Promise });
 Object.defineProperty(window, "CSS", { value: null });
 Object.defineProperty(document, "doctype", {
   value: "<!DOCTYPE html>",
@@ -101,5 +101,5 @@ Object.defineProperty(window, "DragEvent", {
   value: class DragEvent {},
 });
 
-global.Blob = Blob;
-global.URL.createObjectURL = jest.fn();
+globalThis.Blob = Blob;
+globalThis.URL.createObjectURL = jest.fn();
