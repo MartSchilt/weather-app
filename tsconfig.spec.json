@@ -6,7 +6,7 @@
     "outDir": "./dist/out-tsc/spec",
     "types": ["vitest"]
   },
-  "include": ["src/**/*.spec.ts", "src/**/*.d.ts"],
+  "include": ["**/*.spec.ts", "**/*.d.ts"],
   "angularCompilerOptions": {
     "extendedDiagnostics": {
       "checks": {

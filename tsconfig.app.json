@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["**/*.ts", "environments/environment"],
+  "include": ["**/*.ts", "./environments/environment"],
   "exclude": ["**/*.spec.ts"]
 }
