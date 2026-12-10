@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "jest",
+    "test": "ng test --no-watch --no-progress",
+    "test:watch": "ng test --watch",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
@@ -28,21 +28,16 @@
     "zone.js": "~0.16.3"
   },
   "devDependencies": {
-    "@angular-builders/jest": "^22.0.1",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
-    "@happy-dom/jest-environment": "^19.0.2",
     "@types/jasmine": "~5.1.15",
-    "@types/jest": "^30.0.0",
-    "happy-dom": "^19.0.2",
-    "jasmine-core": "~5.13.0",
-    "jest": "^30.5.2",
-    "jest-preset-angular": "^15.0.3",
+    "jsdom": "^31.1.0",
     "ng-mocks": "^14.18.7",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }

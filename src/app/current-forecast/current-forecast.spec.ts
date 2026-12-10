@@ -4,6 +4,7 @@ import {
   MockHourlyForecastTimelineValues,
 } from "../utils/spec-helper";
 import { CurrentForecast } from "./current-forecast";
+import { describe, beforeEach, it, expect } from "vitest";
 
 describe("CurrentForecast", () => {
   let component: CurrentForecast;

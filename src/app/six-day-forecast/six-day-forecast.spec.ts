@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
 import { MockDailyForecastTimelineValues } from "../utils/spec-helper";
 import { SixDayForecast } from "./six-day-forecast";
+import { describe, beforeEach, it, expect } from "vitest";
 
 describe("SixDayForecast", () => {
   let component: SixDayForecast;

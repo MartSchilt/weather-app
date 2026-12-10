@@ -3,6 +3,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "rootDir": "src",
     "outDir": "./dist/out-tsc",
     "strict": true,
     "noImplicitOverride": true,
@@ -18,7 +19,7 @@
     "importHelpers": true,
     "target": "es2024",
     "module": "esnext",
-    "types": ["jest", "node"]
+    "types": ["vitest", "node"]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

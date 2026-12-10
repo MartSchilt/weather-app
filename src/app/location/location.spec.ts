@@ -2,16 +2,17 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
 import { of } from "rxjs";
 import { Location } from "./location";
+import { describe, beforeEach, it, expect, vi, Mock } from "vitest";
 
 describe("Location", () => {
   let component: Location;
   let fixture: ComponentFixture<Location>;
-  let dialogRefMock: { afterClosed: jest.Mock };
-  let matDialogMock: { open: jest.Mock };
+  let dialogRefMock: { afterClosed: Mock };
+  let matDialogMock: { open: Mock };
 
   beforeEach(async () => {
-    dialogRefMock = { afterClosed: jest.fn(() => of(null)) };
-    matDialogMock = { open: jest.fn(() => dialogRefMock) };
+    dialogRefMock = { afterClosed: vi.fn(() => of(null)) };
+    matDialogMock = { open: vi.fn(() => dialogRefMock) };
 
     await TestBed.configureTestingModule({
       imports: [Location],
@@ -40,7 +41,7 @@ describe("Location", () => {
   });
 
   it("should emit the location on dialog close", () => {
-    jest.spyOn(component.locationChange, "emit");
+    vi.spyOn(component.locationChange, "emit");
     const location = "Hattem";
     dialogRefMock.afterClosed.mockReturnValue(of(location));
 

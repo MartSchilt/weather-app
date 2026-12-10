@@ -6,6 +6,7 @@ import errorJson from "../../assets/error-example.json";
 import forecastJson from "../../assets/forecast-example.json";
 import { environment } from "../../environments/environment";
 import { TomorrowService } from "./tomorrow-service";
+import { describe, beforeEach, it, expect } from "vitest";
 
 describe("TomorrowService", () => {
   const location = "Zwolle";

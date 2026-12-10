@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
 import { HttpErrorResponse } from "@angular/common/http";
 import { ErrorCard } from "./error-card";
+import { describe, beforeEach, it, expect } from "vitest";
 
 describe("ErrorCard", () => {
   let component: ErrorCard;

@@ -1,14 +1,21 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { TimelineValues } from "src/app/models/forecast";
+import { TimelineValues } from "../../models/forecast";
 import {
   MockDailyForecastTimelineValues,
   MockHourlyForecastTimelineValues,
 } from "../../utils/spec-helper";
 import { ForecastTile } from "./forecast-tile";
+import { describe, beforeAll, beforeEach, afterAll, it, expect, vi } from "vitest";
 
 describe("ForecastTile", () => {
   let component: ForecastTile;
   let fixture: ComponentFixture<ForecastTile>;
+  const testDate = new Date(2025, 9, 9, 0);
+
+  beforeAll(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(testDate);
+  });
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -20,6 +27,8 @@ describe("ForecastTile", () => {
     fixture.componentRef.setInput("forecast", MockDailyForecastTimelineValues);
     fixture.detectChanges();
   });
+
+  afterAll(() => vi.useRealTimers());
 
   it("should create", () => {
     expect(component).toBeTruthy();
@@ -53,10 +62,26 @@ describe("ForecastTile", () => {
   });
 
   it.each([
-    [true, MockDailyForecastTimelineValues, "Friday"],
-    [true, { time: new Date().toString() } as TimelineValues, "Today"],
-    [false, MockHourlyForecastTimelineValues, "04:00"],
-    [false, { time: new Date().toString() } as TimelineValues, "Now"],
+    [
+      true,
+      { ...MockDailyForecastTimelineValues, time: new Date(2025, 9, 10, 12).toString() },
+      "Friday",
+    ],
+    [
+      true,
+      { ...MockDailyForecastTimelineValues, time: testDate.toString() } as TimelineValues,
+      "Today",
+    ],
+    [
+      false,
+      { ...MockHourlyForecastTimelineValues, time: new Date(2025, 9, 10, 4).toString() },
+      "04:00",
+    ],
+    [
+      false,
+      { ...MockDailyForecastTimelineValues, time: testDate.toString() } as TimelineValues,
+      "Now",
+    ],
   ])("should retrieve the datetime in a readable text", (dailyInterval, forecast, expected) => {
     fixture.componentRef.setInput("dailyInterval", dailyInterval);
     fixture.componentRef.setInput("forecast", forecast);

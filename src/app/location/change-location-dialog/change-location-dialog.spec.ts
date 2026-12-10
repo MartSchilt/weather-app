@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { ChangeLocationDialog } from "./change-location-dialog";
+import { describe, beforeEach, it, expect } from "vitest";
 
 describe("ChangeLocationDialog", () => {
   let component: ChangeLocationDialog;

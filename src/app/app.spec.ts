@@ -6,16 +6,17 @@ import { of, throwError } from "rxjs";
 import { App } from "./app";
 import { TomorrowService } from "./services/tomorrow-service";
 import { MockForecast } from "./utils/spec-helper";
+import { describe, beforeEach, it, expect, vi, Mock } from "vitest";
 
 describe("App", () => {
   let app: App;
   let fixture: ComponentFixture<App>;
-  let tomorrowServiceMock: { getForecast: jest.Mock };
-  let snackBarMock: { open: jest.Mock };
+  let tomorrowServiceMock: { getForecast: Mock };
+  let snackBarMock: { open: Mock };
 
   beforeEach(async () => {
-    tomorrowServiceMock = { getForecast: jest.fn(() => of(MockForecast)) };
-    snackBarMock = { open: jest.fn() };
+    tomorrowServiceMock = { getForecast: vi.fn(() => of(MockForecast)) };
+    snackBarMock = { open: vi.fn() };
 
     await TestBed.configureTestingModule({
       imports: [App],

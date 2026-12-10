@@ -3,8 +3,10 @@ import { Forecast, TimelineValues } from "../models/forecast";
 
 export const MockForecast = forecastJson as unknown as Forecast;
 
+export const MockDate = new Date(2025, 10, 10, 2);
+
 export const MockDailyForecastTimelineValues = {
-  time: "2025-10-10T02:00:00Z",
+  time: MockDate.toString(),
   values: {
     temperatureMax: "20",
     temperatureMin: "10",
@@ -16,7 +18,7 @@ export const MockDailyForecastTimelineValues = {
 } as TimelineValues;
 
 export const MockHourlyForecastTimelineValues = {
-  time: "2025-10-10T02:00:00Z",
+  time: MockDate.toString(),
   values: {
     temperature: "15",
     temperatureApparent: "15",
