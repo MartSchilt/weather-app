@@ -1,23 +1,5 @@
-<div class="weather-container">
-  @if (!loading()) {
-  <app-location
-    [location]="location()"
-    (refreshClick)="getForecast()"
-    (locationChange)="locationChange($event)"
-    class="margin-auto"
-  />
-  <h2 class="margin-auto">{{ currentDate() }}</h2>
+<tui-root>
+  <a [routerLink]="['/']"> Home </a>
 
-  @if (forecast()) {
-  <app-current-forecast
-    [currentDayForecast]="forecast()!.timelines.daily[0]"
-    [currentHourForecast]="forecast()!.timelines.hourly[0]"
-  />
-  <app-hourly-forecast [hourlyForecasts]="forecast()!.timelines.hourly" />
-  <app-six-day-forecast [dailyForecasts]="forecast()!.timelines.daily" />
-  } @else {
-  <app-error-card [error]="error()" />
-  } } @else {
-  <mat-spinner class="margin-auto" />
-  }
-</div>
+  <router-outlet />
+</tui-root>

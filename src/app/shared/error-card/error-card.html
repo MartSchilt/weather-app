@@ -1,11 +1,11 @@
 <div class="error-card-container margin-auto">
-  <mat-card appearance="outlined">
-    <mat-card-header>
-      <div mat-card-avatar><mat-icon fontIcon="error" /></div>
-      <mat-card-title>Something went wrong</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
+  <div tuiCardLarge>
+    <header tuiHeader>
+      <div mat-card-avatar><tui-icon icon="square-exclamation-point" /></div>
+      <span>Something went wrong</span>
+    </header>
+    <section>
       <h2>{{ errorMessage() }}</h2>
-    </mat-card-content>
-  </mat-card>
+    </section>
+  </div>
 </div>

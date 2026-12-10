@@ -1,11 +1,11 @@
 import { Component, computed, input, ChangeDetectionStrategy } from "@angular/core";
-import { MatIcon } from "@angular/material/icon";
+import { TuiIcon } from "@taiga-ui/core";
 import { TimelineValues } from "../models/forecast";
 import { getWeatherIcon, getWeatherName } from "../utils/weather-code-helper";
 
 @Component({
   selector: "app-current-forecast",
-  imports: [MatIcon],
+  imports: [TuiIcon],
   templateUrl: "./current-forecast.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./current-forecast.scss",
@@ -25,6 +25,9 @@ export class CurrentForecast {
   public maxTemperature = computed(() => this.currentDayForecast().values["temperatureMax"]);
   public minTemperature = computed(() => this.currentDayForecast().values["temperatureMin"]);
 
-  public getWeatherIcon = getWeatherIcon;
   public getWeatherName = getWeatherName;
+
+  public getWeatherIcon() {
+    return `assets/icons/${getWeatherIcon(this.weatherCode())}.svg`;
+  }
 }

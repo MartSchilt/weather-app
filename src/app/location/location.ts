@@ -1,13 +1,12 @@
 import { Component, inject, input, output, ChangeDetectionStrategy } from "@angular/core";
-import { MatButtonModule } from "@angular/material/button";
 import { MatDialog } from "@angular/material/dialog";
-import { MatIconModule } from "@angular/material/icon";
+import { TuiIcon } from "@taiga-ui/core";
 import { MatMenuModule } from "@angular/material/menu";
 import { ChangeLocationDialog } from "./change-location-dialog/change-location-dialog";
 
 @Component({
   selector: "app-location",
-  imports: [MatIconModule, MatButtonModule, MatMenuModule],
+  imports: [TuiIcon, MatMenuModule],
   templateUrl: "./location.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./location.scss",

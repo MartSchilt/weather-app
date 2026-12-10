@@ -16,7 +16,7 @@ export function apiKeyInterceptor(
     const apiKey = environment.apiKey;
     request = req.clone({
       setParams: {
-        apikey: apiKey,
+        apikey: apiKey(),
       },
     });
   }

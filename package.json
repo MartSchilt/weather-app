@@ -22,9 +22,13 @@
     "@angular/material": "^22.3.3",
     "@angular/platform-browser": "^22.3.3",
     "@angular/router": "^22.3.3",
+    "@taiga-ui/cdk": "^5.36.0",
+    "@taiga-ui/core": "^5.36.0",
+    "@taiga-ui/icons": "^5.36.0",
+    "@taiga-ui/kit": "^5.36.0",
+    "@taiga-ui/layout": "^5.36.0",
     "rxjs": "~7.8.2",
-    "tslib": "^2.9.1",
-    "zone.js": "~0.16.4"
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
     "@angular/build": "^22.3.1",
@@ -38,7 +42,6 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }

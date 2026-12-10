@@ -1,12 +1,12 @@
 import { Component, computed, input, ChangeDetectionStrategy } from "@angular/core";
 import { MatGridListModule } from "@angular/material/grid-list";
-import { MatIcon } from "@angular/material/icon";
+import { TuiIcon } from "@taiga-ui/core";
 import { TimelineValues } from "../../models/forecast";
 import { getWeatherIcon } from "../../utils/weather-code-helper";
 
 @Component({
   selector: "app-forecast-tile",
-  imports: [MatGridListModule, MatIcon],
+  imports: [MatGridListModule, TuiIcon],
   templateUrl: "./forecast-tile.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./forecast-tile.scss",
@@ -41,5 +41,7 @@ export class ForecastTile {
     return date.toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit", hour12: false });
   });
 
-  public getWeatherIcon = getWeatherIcon;
+  public getWeatherIcon() {
+    return `assets/icons/${getWeatherIcon(this.weatherCode())}.svg`;
+  }
 }

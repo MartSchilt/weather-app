@@ -1,6 +1,6 @@
 # WeatherApp
 
-An Angular weather app made with Material Design by [MartSchilt](https://github.com/MartSchilt).
+An Angular weather app made with Taiga UI by [MartSchilt](https://github.com/MartSchilt).
 
 ## Development server
 

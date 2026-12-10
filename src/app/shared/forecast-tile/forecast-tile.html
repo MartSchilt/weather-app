@@ -1,6 +1,6 @@
 <div class="forecast-tile">
   <div>{{ temperature() }}°</div>
-  <div><mat-icon [svgIcon]="getWeatherIcon(weatherCode())" class="weather-icon" /></div>
+  <div><tui-icon [icon]="getWeatherIcon()" class="weather-icon" /></div>
   <div class="precipitation-text">@if (precipitation()) { {{ precipitation() }}% }</div>
   <div>{{ dateTime() }}</div>
 </div>

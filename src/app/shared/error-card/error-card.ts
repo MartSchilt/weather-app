@@ -1,11 +1,11 @@
 import { HttpErrorResponse } from "@angular/common/http";
 import { Component, computed, input, ChangeDetectionStrategy } from "@angular/core";
-import { MatCardModule } from "@angular/material/card";
-import { MatIconModule } from "@angular/material/icon";
+import { TuiCardLarge, TuiHeader } from "@taiga-ui/layout";
+import { TuiIcon } from "@taiga-ui/core";
 
 @Component({
   selector: "app-error-card",
-  imports: [MatCardModule, MatIconModule],
+  imports: [TuiCardLarge, TuiHeader, TuiIcon],
   templateUrl: "./error-card.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./error-card.scss",
